@@ -7,11 +7,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Setup VST2 headers
         run: |
-          git clone --depth 1 "https://github.com${EMPTY}/falkTX/Carla.git" carla_tmp
+          git clone --depth 1 "https://github.com${EMPTY}/LMMS/lmms.git" lmms_tmp
           mkdir vst2sdk\pluginterfaces\vst2.x
-          $hdr = Get-ChildItem -Path carla_tmp -Recurse -Filter "vestige.h" | Select-Object -First 1
-          copy $hdr.FullName vst2sdk\pluginterfaces\vst2.x\aeffectx.h
-          copy $hdr.FullName vst2sdk\pluginterfaces\vst2.x\aeffect.h
+          copy lmms_tmp\include\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffectx.h
+          Add-Content -Path "vst2sdk\pluginterfaces\vst2.x\aeffectx.h" -Value "`nenum { kSpeakerArrEmpty = 0, kSpeakerArrMono = 1, kSpeakerArrStereo = 2 };`nstruct VstSpeakerArrangement { int type; int numChannels; };"
+          copy vst2sdk\pluginterfaces\vst2.x\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffect.h
       - name: Configure and Build VST2 DLL
         run: |
           cmake -B build -A x64
