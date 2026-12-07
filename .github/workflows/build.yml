@@ -9,9 +9,8 @@ jobs:
         run: |
           git clone --depth 1 "https://github.com${EMPTY}/DISTRHO/DPF.git" dpf_tmp
           mkdir vst2sdk\pluginterfaces\vst2.x
-          copy dpf_tmp\dgl\src\pugl-upstream\*.h vst2sdk\pluginterfaces\vst2.x\ 2>$null
-          powershell -Command "(New-Object Net.WebClient).DownloadFile('https://githubusercontent.com' + '/DISTRHO/DPF/develop/distrho/src/vestige/aeffectx.h', 'vst2sdk\pluginterfaces\vst2.x\aeffectx.h')"
-          copy vst2sdk\pluginterfaces\vst2.x\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffect.h
+          copy dpf_tmp\distrho\src\vestige\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffectx.h
+          copy dpf_tmp\distrho\src\vestige\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffect.h
       - name: Configure and Build VST2 DLL
         run: |
           cmake -B build -G "Visual Studio 17 2022" -A x64
