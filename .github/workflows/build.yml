@@ -9,7 +9,7 @@ jobs:
         run: |
           git clone --depth 1 "https://github.com${EMPTY}/falkTX/Carla.git" carla_tmp
           mkdir vst2sdk\pluginterfaces\vst2.x
-          $hdr = Get-ChildItem -Path carla_tmp -Recurse -Filter "aeffectx.h" | Select-Object -First 1
+          $hdr = Get-ChildItem -Path carla_tmp -Recurse -Filter "vestige.h" | Select-Object -First 1
           copy $hdr.FullName vst2sdk\pluginterfaces\vst2.x\aeffectx.h
           copy $hdr.FullName vst2sdk\pluginterfaces\vst2.x\aeffect.h
       - name: Configure and Build VST2 DLL
