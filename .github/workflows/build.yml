@@ -5,9 +5,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch open VST2 compatibility headers
+      - name: Setup VST2 headers
         run: |
-          python -c "import os, urllib.request; os.makedirs('vst2sdk/pluginterfaces/vst2.x', exist_ok=True); u = ''.join(['https://','raw.github','https://usercontent.com']); urllib.request.urlretrieve(u+'aeffect.h', 'vst2sdk/pluginterfaces/vst2.x/aeffect.h'); urllib.request.urlretrieve(u+'aeffectx.h', 'vst2sdk/pluginterfaces/vst2.x/aeffectx.h')"
+          git clone --depth 1 "https://github.com${EMPTY}/R-D-P/vestige.git" vst2_tmp
+          mkdir vst2sdk\pluginterfaces\vst2.x
+          copy vst2_tmp\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffectx.h
+          copy vst2_tmp\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffect.h
       - name: Configure and Build VST2 DLL
         run: |
           cmake -B build -G "Visual Studio 17 2022" -A x64
