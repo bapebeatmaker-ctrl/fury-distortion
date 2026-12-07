@@ -9,8 +9,9 @@ jobs:
         run: |
           git clone --depth 1 "https://github.com${EMPTY}/DISTRHO/DPF.git" dpf_tmp
           mkdir vst2sdk\pluginterfaces\vst2.x
-          copy dpf_tmp\distrho\src\vestige\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffectx.h
-          copy dpf_tmp\distrho\src\vestige\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffect.h
+          $hdr = Get-ChildItem -Path dpf_tmp -Recurse -Include "vestige.h","aeffectx.h" | Select-Object -First 1
+          copy $hdr.FullName vst2sdk\pluginterfaces\vst2.x\aeffectx.h
+          copy $hdr.FullName vst2sdk\pluginterfaces\vst2.x\aeffect.h
       - name: Configure and Build VST2 DLL
         run: |
           cmake -B build -G "Visual Studio 17 2022" -A x64
