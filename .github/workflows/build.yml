@@ -1,22 +1,16 @@
-name: Build FuryDistortion VST2 DLL
+name: Build FURY DISTORTION EXE
 on: [push]
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup VST2 headers
-        run: |
-          git clone --depth 1 "https://github.com${EMPTY}/LMMS/lmms.git" lmms_tmp
-          mkdir vst2sdk\pluginterfaces\vst2.x
-          copy lmms_tmp\include\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffectx.h
-          Add-Content -Path "vst2sdk\pluginterfaces\vst2.x\aeffectx.h" -Value "`nenum { kSpeakerArrEmpty = 0, kSpeakerArrMono = 1, kSpeakerArrStereo = 2 };`nstruct VstSpeakerArrangement { int type; int numChannels; };"
-          copy vst2sdk\pluginterfaces\vst2.x\aeffectx.h vst2sdk\pluginterfaces\vst2.x\aeffect.h
-      - name: Configure and Build VST2 DLL
-        run: |
-          cmake -B build -A x64
-          cmake --build build --config Release
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy soundfile sounddevice pyinstaller
+      - run: pyinstaller --onefile --windowed --collect-all soundfile --collect-all sounddevice --name "FURY_DISTORTION" fury_app.py
       - uses: actions/upload-artifact@v4
         with:
-          name: FuryDistortion_VST2_DLL
-          path: build/FuryDistortion_artefacts/Release/VST/FuryDistortion.dll
+          name: FURY_DISTORTION_Windows
+          path: dist/FURY_DISTORTION.exe
