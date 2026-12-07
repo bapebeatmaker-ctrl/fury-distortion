@@ -79,10 +79,10 @@ void FuryDistortionAudioProcessorEditor::paint (juce::Graphics& g) {
     g.fillPath(slash);
 
     g.setColour(juce::Colour(0xffef4444));
-    g.setFont(juce::Font("Impact", 68.0f, juce::Font::boldItalic));
+    g.setFont(juce::Font("Impact", 68.0f, juce::Font::bold | juce::Font::italic));
     g.drawText("FURY", 0, 14, 780, 72, juce::Justification::centred);
     g.setColour(juce::Colour(0xffe4e4e7));
-    g.setFont(juce::Font("Impact", 26.0f, juce::Font::boldItalic));
+    g.setFont(juce::Font("Impact", 26.0f, juce::Font::bold | juce::Font::italic));
     g.drawText("DISTORTION", 0, 82, 780, 32, juce::Justification::centred);
 }
 
